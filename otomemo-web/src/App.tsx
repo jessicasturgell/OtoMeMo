@@ -1,32 +1,28 @@
-import { useEffect, useState } from "react";
-
-type Game = {
-  id: number;
-  title: string;
-  originalTitle: string | null;
-  romanizedTitle: string | null;
-  description: string | null;
-  coverUrl: string | null;
-};
+import { Routes, Route } from "react-router";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import AdminConsole from "./pages/AdminConsole";
+import RequireAdmin from "./auth/RequireAdmin";
+import Navbar from "./components/Navbar";
+import GamesList from "./pages/GamesList";
+import { GameDetails } from "./pages/GameDetails";
 
 export default function App() {
-  const [games, setGames] = useState<Game[]>([]);
-
-  useEffect(() => {
-    fetch("http://localhost:5233/games")
-      .then((res) => res.json())
-      .then(setGames)
-      .catch(console.error);
-  }, []);
-
   return (
-    <ul>
-      {games.map((g) => (
-        <li key={g.id}>
-          {g.title}, {g.originalTitle}, {g.romanizedTitle}, {g.description},{" "}
-          {g.coverUrl}
-        </li>
-      ))}
-    </ul>
+    <>
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path="/" element={<>Hello world!</>} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/games" element={<GamesList />} />
+          <Route path="/games/:id" element={<GameDetails />} />
+          <Route path="/admin" element={<RequireAdmin />}>
+            <Route index element={<AdminConsole />} />
+          </Route>
+        </Routes>
+      </main>
+    </>
   );
 }

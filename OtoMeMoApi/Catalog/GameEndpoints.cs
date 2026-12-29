@@ -8,9 +8,9 @@ public static class GameEndpoints
 
         games.MapGet("/", GetAllGames);
         games.MapGet("/{id}", GetGame);
-        games.MapPost("/", CreateGame);
-        games.MapPut("/{id}", UpdateGame);
-        games.MapDelete("/{id}", DeleteGame);
+        games.MapPost("/", CreateGame).RequireAuthorization(p => p.RequireRole("Admin"));
+        games.MapPut("/{id}", UpdateGame).RequireAuthorization(p => p.RequireRole("Admin"));
+        games.MapDelete("/{id}", DeleteGame).RequireAuthorization(p => p.RequireRole("Admin"));
     }
 
     private static async Task<IResult> GetAllGames(OtoMeMoDb db)
@@ -27,7 +27,10 @@ public static class GameEndpoints
 
     private static async Task<IResult> CreateGame(Game game, OtoMeMoDb db)
     {
-        game.Id = 0; // Ensure the ID is set to 0 so that EF Core will generate a new ID for the game
+        if (!Enum.IsDefined(game.Category))
+            return TypedResults.BadRequest("Invalid category.");
+
+        game.Id = 0; // Let EF Core generate a new ID
 
         db.Games.Add(game);
         await db.SaveChangesAsync();
@@ -37,6 +40,9 @@ public static class GameEndpoints
 
     private static async Task<IResult> UpdateGame(int id, Game inputGame, OtoMeMoDb db)
     {
+        if (!Enum.IsDefined(inputGame.Category))
+            return TypedResults.BadRequest("Invalid category.");
+
         var game = await db.Games.FindAsync(id);
         if (game is null)
             return TypedResults.NotFound();
@@ -46,6 +52,7 @@ public static class GameEndpoints
         game.RomanizedTitle = inputGame.RomanizedTitle;
         game.Description = inputGame.Description;
         game.CoverUrl = inputGame.CoverUrl;
+        game.Category = inputGame.Category;
 
         await db.SaveChangesAsync();
         return TypedResults.NoContent();

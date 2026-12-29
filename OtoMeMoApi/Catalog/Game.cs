@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 public class Game
 {
     public int Id { get; set; }
@@ -7,4 +9,13 @@ public class Game
 
     public string? Description { get; set; }
     public string? CoverUrl { get; set; }
+    public required GameCategory Category { get; set; }
+}
+
+[JsonConverter(typeof(JsonStringEnumConverter<GameCategory>))]
+public enum GameCategory
+{
+    Otome,
+    Amare,
+    Joseimuke,
 }
