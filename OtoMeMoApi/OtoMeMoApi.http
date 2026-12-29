@@ -1,0 +1,11 @@
+@OtoMeMoApi_HostAddress = http://localhost:5233
+
+GET {{OtoMeMoApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{OtoMeMoApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

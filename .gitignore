@@ -1,0 +1,50 @@
+# macOS
+.DS_Store
+._*
+
+# .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+TestResults/
+publish/
+*.user
+*.suo
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.swp
+
+# React / Vite
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.local
+appsettings.*.local.json
+
+# Local database dumps and data
+*.dump
+*.sql.gz
+postgres-data/
+
+# Database backups
+*backup*.sql
+
+# Seed data
+games.csv
