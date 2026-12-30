@@ -5,6 +5,7 @@ import AdminConsole from "./pages/AdminConsole";
 import RequireAdmin from "./auth/RequireAdmin";
 import Navbar from "./components/Navbar";
 import GamesList from "./pages/GamesList";
+import Home from "./pages/Home";
 import { GameDetails } from "./pages/GameDetails";
 
 export default function App() {
@@ -13,7 +14,7 @@ export default function App() {
       <Navbar />
       <main>
         <Routes>
-          <Route path="/" element={<>Hello world!</>} />
+          <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/games" element={<GamesList />} />
