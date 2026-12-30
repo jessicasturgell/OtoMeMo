@@ -15,7 +15,7 @@ partial class OtoMeMoDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229074102_AddGameCategory";
+    public override string LastMigrationId => "20261230031036_UniqueDisplayName";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -24,6 +24,7 @@ partial class OtoMeMoDbModelSnapshot : ModelSnapshot
             .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+        NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "citext");
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
         modelBuilder.Entity("Game", b =>
@@ -207,7 +208,7 @@ partial class OtoMeMoDbModelSnapshot : ModelSnapshot
                     .HasColumnType("text");
 
                 b.Property<string>("DisplayName")
-                    .HasColumnType("text");
+                    .HasColumnType("citext");
 
                 b.Property<string>("Email")
                     .HasMaxLength(256)
@@ -250,6 +251,9 @@ partial class OtoMeMoDbModelSnapshot : ModelSnapshot
                     .HasColumnType("character varying(256)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("DisplayName")
+                    .IsUnique();
 
                 b.HasIndex("NormalizedEmail")
                     .HasDatabaseName("EmailIndex");

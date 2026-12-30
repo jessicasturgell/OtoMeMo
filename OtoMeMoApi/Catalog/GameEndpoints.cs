@@ -8,8 +8,12 @@ public static class GameEndpoints
 
         games.MapGet("/", GetAllGames);
         games.MapGet("/{id}", GetGame);
-        games.MapPost("/", CreateGame).RequireAuthorization(p => p.RequireRole("Admin"));
-        games.MapPut("/{id}", UpdateGame).RequireAuthorization(p => p.RequireRole("Admin"));
+        games
+            .MapPost("/", CreateGame)
+            .RequireAuthorization(p => p.RequireRole("Admin").RequireRole("Manager"));
+        games
+            .MapPut("/{id}", UpdateGame)
+            .RequireAuthorization(p => p.RequireRole("Admin").RequireRole("Manager"));
         games.MapDelete("/{id}", DeleteGame).RequireAuthorization(p => p.RequireRole("Admin"));
     }
 

@@ -14,5 +14,11 @@ class OtoMeMoDb : IdentityDbContext<User, IdentityRole<int>, int>
         base.OnModelCreating(builder);
 
         builder.Entity<Game>().Property(g => g.Category).HasConversion<string>();
+
+        builder.Entity<User>(user =>
+        {
+            user.Property(u => u.DisplayName).HasColumnType("citext");
+            user.HasIndex(u => u.DisplayName).IsUnique();
+        });
     }
 }
