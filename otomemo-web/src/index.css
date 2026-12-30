@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tiny5&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap");
 
 :root {
   --pink: #f58cb8;
@@ -44,10 +44,17 @@ nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-evenly;
   gap: 1rem;
   padding: 0.75rem 1rem;
-  background: var(--powder-blue);
-  border-bottom: 3px solid var(--pink);
+  background-color: color-mix(in srgb, var(--pink) 35%, white);
+  border-radius: 0;
+  image-rendering: pixelated;
+  box-shadow:
+    inset 4px 4px 0px var(--cream-pink),
+    inset -4px -4px 0px var(--pink),
+    0 0 0 4px var(--plum),
+    0px 8px 0px var(--lavender);
 }
 
 nav a,
@@ -57,8 +64,16 @@ nav button {
   padding: 0;
   font: inherit;
   color: var(--plum);
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
+}
+
+nav a:hover,
+nav a:focus,
+nav button:hover,
+nav button:focus {
+  color: var(--pink-deep);
+  transform: scale(1.05);
 }
 
 nav a.active {
