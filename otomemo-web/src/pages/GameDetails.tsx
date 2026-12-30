@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
+import GameCover from "../components/GameCover";
 
 const API = "http://localhost:5233";
 
@@ -45,7 +46,7 @@ export function GameDetails() {
   return (
     <>
       <h1>{game.title}</h1>
-      {game.coverUrl && <img src={game.coverUrl} alt={game.title + " Cover"} />}
+      <GameCover title={game.title} coverUrl={game.coverUrl} />
       <h2>
         {game.originalTitle} {game.romanizedTitle}
       </h2>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
+import GameCover from "../components/GameCover";
 
 const API = "http://localhost:5233";
 
@@ -16,7 +17,6 @@ type Game = {
 export default function GamesList() {
   const [games, setGames] = useState<Game[]>([]);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
 
   useEffect(() => {
     async function loadGames() {
@@ -37,20 +37,18 @@ export default function GamesList() {
   if (loading) {
     return <p>Loading...</p>;
   }
+
   return (
     <>
       <h1>Games List</h1>
-      {games.map((game) => (
-        <div key={game.id}>
-          <h2 onClick={() => navigate(`/games/${game.id}`)}>
-            {game.title}
-          </h2>
-          <p>{game.description}</p>
-          {game.coverUrl && (
-            <img src={game.coverUrl} alt={game.title + " Cover"} />
-          )}
-        </div>
-      ))}
+      <div className="games-container">
+        {games.map((game) => (
+          <Link key={game.id} to={`/games/${game.id}`} className="game-card">
+            <GameCover title={game.title} coverUrl={game.coverUrl} />
+            <div>{game.title}</div>
+          </Link>
+        ))}
+      </div>
     </>
   );
 }
