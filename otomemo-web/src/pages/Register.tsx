@@ -1,10 +1,10 @@
 import { useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router";
-
-const API = "http://localhost:5233";
+import { registerUser } from "../services/userService";
 
 export default function Register() {
   const [email, setEmail] = useState("");
+  const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [messages, setMessages] = useState<string[]>([]);
@@ -20,15 +20,9 @@ export default function Register() {
     }
 
     try {
-      const res = await fetch(`${API}/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-
-      if (!res.ok) {
-        const problem = await res.json();
-        setMessages(Object.values<string[]>(problem.errors ?? {}).flat());
+      const errors = await registerUser(email, password, displayName);
+      if (errors.length > 0) {
+        setMessages(errors);
         return;
       }
 
@@ -48,6 +42,16 @@ export default function Register() {
           value={email}
           autoComplete="email"
           onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+      </label>
+      <label>
+        Display name
+        <input
+          value={displayName}
+          autoComplete="nickname"
+          maxLength={30}
+          onChange={(e) => setDisplayName(e.target.value)}
           required
         />
       </label>

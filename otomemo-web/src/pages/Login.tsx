@@ -1,8 +1,7 @@
 import { useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../auth/useAuth";
-
-const API = "http://localhost:5233";
+import { loginUser } from "../services/userService";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -16,14 +15,7 @@ export default function Login() {
     setMessage("");
 
     try {
-      const res = await fetch(`${API}/auth/login?useCookies=true`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ email, password }),
-      });
-
-      if (!res.ok) {
+      if (!(await loginUser(email, password))) {
         setMessage("Login failed. Check your email and password.");
         return;
       }

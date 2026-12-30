@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import GameCover from "../components/GameCover";
 import { getGames } from "../services/gameService";
 import type { Game } from "../types";
+import AddGameForm from "../components/AddGameForm";
 
 export default function GamesList() {
   const [games, setGames] = useState<Game[]>([]);
@@ -13,7 +14,7 @@ export default function GamesList() {
 
   return (
     <>
-      <h1>Games List</h1>
+      <h1>Games List</h1> <AddGameForm />
       <div className="games-container">
         {games.map((game) => (
           <Link key={game.id} to={`/games/${game.id}`} className="game-card">

@@ -1,17 +1,13 @@
 import { NavLink, useNavigate } from "react-router";
 import { useAuth } from "../auth/useAuth";
+import { logoutUser } from "../services/userService";
 
 export default function Navbar() {
   const { user, refreshUser } = useAuth();
   const navigate = useNavigate();
 
   async function handleLogout() {
-    const res = await fetch("http://localhost:5233/account/logout", {
-      method: "POST",
-      credentials: "include",
-    });
-
-    if (res.ok || res.status === 401) {
+    if (await logoutUser()) {
       await refreshUser();
       navigate("/");
     }

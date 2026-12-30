@@ -1,27 +1,18 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { AuthContext, type User } from "./useAuth";
-
-const API = "http://localhost:5233";
-
-async function fetchUser(): Promise<User | null> {
-  try {
-    const res = await fetch(`${API}/account/me`, { credentials: "include" });
-    return res.ok ? await res.json() : null;
-  } catch {
-    return null;
-  }
-}
+import { AuthContext } from "./useAuth";
+import type { User } from "../types";
+import { getCurrentUser } from "../services/userService";
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   const refreshUser = useCallback(async () => {
-    setUser(await fetchUser());
+    setUser(await getCurrentUser());
   }, []);
 
   useEffect(() => {
-    fetchUser().then((me) => {
+    getCurrentUser().then((me) => {
       setUser(me);
       setLoading(false);
     });

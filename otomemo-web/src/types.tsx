@@ -7,3 +7,10 @@ export type Game = {
   coverUrl: string | null;
   category: "Otome" | "Amare" | "Joseimuke";
 };
+
+export type User = {
+  email: string;
+  displayName: string;
+  isAdmin: boolean;
+  isManager: boolean;
+};
