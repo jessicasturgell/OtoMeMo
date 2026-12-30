@@ -1,46 +1,21 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import GameCover from "../components/GameCover";
-
-const API = "http://localhost:5233";
-
-type Game = {
-  id: number;
-  title: string;
-  originalTitle: string | null;
-  romanizedTitle: string | null;
-  description: string | null;
-  coverUrl: string | null;
-  category: string | null;
-};
+import { getGame } from "../services/gameService";
+import type { Game } from "../types";
 
 export function GameDetails() {
   const [game, setGame] = useState<Game | null>(null);
-  const [loading, setLoading] = useState(true);
   const { id } = useParams();
 
   useEffect(() => {
-    async function loadGame() {
-      try {
-        const res = await fetch(`${API}/games/${id}`);
-        if (!res.ok) throw new Error("Failed to fetch game");
-        setGame(await res.json());
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadGame();
+    getGame(id!)
+      .catch(() => null)
+      .then((game) => setGame(game));
   }, [id]);
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
-
   if (!game) {
-    return <p>Game not found.</p>;
+    return null;
   }
 
   return (
