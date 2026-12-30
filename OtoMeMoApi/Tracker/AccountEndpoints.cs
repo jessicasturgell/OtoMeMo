@@ -11,7 +11,14 @@ public static class AccountEndpoints
         var account = app.MapGroup("/account").RequireAuthorization();
 
         account.MapGet("/me", (ClaimsPrincipal user) =>
-            TypedResults.Ok(new { email = user.Identity?.Name, isAdmin = user.IsInRole("Admin") })
+            TypedResults.Ok(
+                new
+                {
+                    email = user.Identity?.Name,
+                    isAdmin = user.IsInRole("Admin"),
+                    isManager = user.IsInRole("Manager"),
+                }
+            )
         );
 
         account.MapPost("/logout", async (SignInManager<User> signIn) =>

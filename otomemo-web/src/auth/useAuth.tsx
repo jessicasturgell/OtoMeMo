@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export type User = { email: string; isAdmin: boolean };
+export type User = { email: string; isAdmin: boolean; isManager: boolean };
 
 type AuthState = {
   user: User | null;

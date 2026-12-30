@@ -13,3 +13,35 @@ export async function getGame(id: string): Promise<Game> {
   if (!res.ok) throw new Error("Failed to fetch game");
   return res.json();
 }
+
+export async function createGame(game: Omit<Game, "id">): Promise<Game> {
+  const res = await fetch(`${API}/games`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(game),
+  });
+  if (!res.ok) throw new Error("Failed to create game");
+  return res.json();
+}
+
+export async function updateGame(
+  id: number,
+  game: Omit<Game, "id">,
+): Promise<void> {
+  const res = await fetch(`${API}/games/${id}`, {
+    method: "PUT",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(game),
+  });
+  if (!res.ok) throw new Error("Failed to update game");
+}
+
+export async function deleteGame(id: number): Promise<void> {
+  const res = await fetch(`${API}/games/${id}`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+  if (!res.ok) throw new Error("Failed to delete game");
+}
