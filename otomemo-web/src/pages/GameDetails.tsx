@@ -4,10 +4,12 @@ import GameCover from "../components/GameCover";
 import { getGame } from "../services/gameService";
 import type { Game } from "../types";
 import EditGameForm from "../components/EditGameForm";
+import { useAuth } from "../auth/useAuth";
 
 export function GameDetails() {
   const [game, setGame] = useState<Game | null>(null);
   const { id } = useParams();
+  const { user } = useAuth();
 
   useEffect(() => {
     getGame(id!)
@@ -21,7 +23,13 @@ export function GameDetails() {
 
   return (
     <>
-      <h1>{game.title}</h1> <EditGameForm game={game} onSaved={setGame} />
+      <h1>{game.title}</h1>
+      {(user?.isAdmin || user?.isManager) && (
+        <EditGameForm
+          game={game}
+          onSaved={(updatedGame) => setGame(updatedGame)}
+        />
+      )}
       <GameCover title={game.title} coverUrl={game.coverUrl} />
       <h2>
         {game.originalTitle} {game.romanizedTitle}

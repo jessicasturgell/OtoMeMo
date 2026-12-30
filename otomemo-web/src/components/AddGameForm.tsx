@@ -1,7 +1,10 @@
 import { useRef, useState, type SubmitEvent } from "react";
 import { createGame } from "../services/gameService";
+import type { Game } from "../types";
 
-export default function AddGameForm() {
+type Props = { onAdded?: (game: Game) => void };
+
+export default function AddGameForm({ onAdded }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [title, setTitle] = useState("");
   const [originalTitle, setOriginalTitle] = useState("");
@@ -25,7 +28,7 @@ export default function AddGameForm() {
     setSaving(true);
 
     try {
-      await createGame({
+      const created = await createGame({
         title: title.trim(),
         originalTitle: originalTitle.trim() || null,
         romanizedTitle: romanizedTitle.trim() || null,
@@ -34,8 +37,8 @@ export default function AddGameForm() {
         category: "Otome",
       });
 
-      resetFields();
-      setMessage("Game added!");
+      onAdded?.(created);
+      dialogRef.current?.close();
     } catch {
       setMessage("Couldn't add the game.");
     } finally {

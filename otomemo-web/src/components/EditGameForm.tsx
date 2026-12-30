@@ -44,7 +44,7 @@ export default function UpdateGameForm({ game, onSaved }: Props) {
     try {
       await updateGame(game.id, updated);
       onSaved(updated);
-      setMessage("Game updated!");
+      dialogRef.current?.close();
     } catch {
       setMessage("Couldn't update the game.");
     } finally {
