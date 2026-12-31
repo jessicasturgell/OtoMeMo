@@ -1,8 +1,6 @@
 import { Routes, Route } from "react-router";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import AdminConsole from "./pages/AdminConsole";
-import RequireAdmin from "./auth/RequireAdmin";
 import Navbar from "./components/Navbar";
 import GamesList from "./pages/GamesList";
 import Home from "./pages/Home";
@@ -23,9 +21,6 @@ export default function App() {
           <Route path="/games/:id" element={<GameDetails />} />
           <Route path="/profile" element={<RequireUser />}>
             <Route index element={<Profile />} />
-          </Route>
-          <Route path="/admin" element={<RequireAdmin />}>
-            <Route index element={<AdminConsole />} />
           </Route>
         </Routes>
       </main>

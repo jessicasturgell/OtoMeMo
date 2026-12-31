@@ -19,9 +19,6 @@ export default function Navbar() {
       <NavLink to="/games">Games</NavLink>
       {user ? (
         <>
-          {(user.isAdmin || user.isManager) && (
-            <NavLink to="/admin">Admin Console</NavLink>
-          )}
           <NavLink to="/profile">Profile</NavLink>
           <button type="button" onClick={handleLogout}>
             Log out
