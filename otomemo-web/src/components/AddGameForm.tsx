@@ -1,11 +1,13 @@
 import { useRef, useState, type SubmitEvent } from "react";
 import { createGame } from "../services/gameService";
 import type { Game } from "../types";
+import { useAuth } from "../auth/useAuth";
 
 type Props = { onAdded?: (game: Game) => void };
 
 export default function AddGameForm({ onAdded }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const { user } = useAuth();
   const [title, setTitle] = useState("");
   const [originalTitle, setOriginalTitle] = useState("");
   const [romanizedTitle, setRomanizedTitle] = useState("");
@@ -45,6 +47,8 @@ export default function AddGameForm({ onAdded }: Props) {
       setSaving(false);
     }
   }
+
+  if (!user?.isAdmin && !user?.isManager) return null;
 
   return (
     <>

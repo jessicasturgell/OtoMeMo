@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import GameCover from "../components/GameCover";
 import { getGame } from "../services/gameService";
 import type { Game } from "../types";
 import EditGameForm from "../components/EditGameForm";
-import { useAuth } from "../auth/useAuth";
+import DeleteGame from "../components/DeleteGame";
 
 export function GameDetails() {
   const [game, setGame] = useState<Game | null>(null);
   const { id } = useParams();
-  const { user } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     getGame(id!)
@@ -24,12 +24,11 @@ export function GameDetails() {
   return (
     <>
       <h1>{game.title}</h1>
-      {(user?.isAdmin || user?.isManager) && (
-        <EditGameForm
-          game={game}
-          onSaved={(updatedGame) => setGame(updatedGame)}
-        />
-      )}
+      <EditGameForm
+        game={game}
+        onSaved={(updatedGame) => setGame(updatedGame)}
+      />
+      <DeleteGame game={game} onDeleted={() => navigate("/games")} />
       <GameCover title={game.title} coverUrl={game.coverUrl} />
       <h2>
         {game.originalTitle} {game.romanizedTitle}
