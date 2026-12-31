@@ -15,7 +15,7 @@ partial class OtoMeMoDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261230031036_UniqueDisplayName";
+    public override string LastMigrationId => "20261231003856_AddPlaythroughs";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -192,6 +192,42 @@ partial class OtoMeMoDbModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUserTokens");
             });
 
+        modelBuilder.Entity("Playthrough", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateOnly?>("FinishedOn")
+                    .HasColumnType("date");
+
+                b.Property<int>("GameId")
+                    .HasColumnType("integer");
+
+                b.Property<DateOnly?>("StartedOn")
+                    .HasColumnType("date");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<int>("UserId")
+                    .HasColumnType("integer");
+
+                b.HasKey("Id");
+
+                b.HasIndex("GameId");
+
+                b.HasIndex("UserId", "GameId");
+
+                b.ToTable("Playthroughs");
+            });
+
         modelBuilder.Entity("User", b =>
             {
                 var id = b.Property<int>("Id")
@@ -314,6 +350,25 @@ partial class OtoMeMoDbModelSnapshot : ModelSnapshot
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("Playthrough", b =>
+            {
+                b.HasOne("Game", "Game")
+                    .WithMany()
+                    .HasForeignKey("GameId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Game");
+
+                b.Navigation("User");
             });
 #pragma warning restore 612, 618
     }

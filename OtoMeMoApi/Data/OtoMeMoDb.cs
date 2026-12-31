@@ -9,6 +9,8 @@ class OtoMeMoDb : IdentityDbContext<User, IdentityRole<int>, int>
 
     public DbSet<Game> Games => Set<Game>();
 
+    public DbSet<Playthrough> Playthroughs => Set<Playthrough>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -19,6 +21,21 @@ class OtoMeMoDb : IdentityDbContext<User, IdentityRole<int>, int>
         {
             user.Property(u => u.DisplayName).HasColumnType("citext");
             user.HasIndex(u => u.DisplayName).IsUnique();
+        });
+
+        builder.Entity<Playthrough>(p =>
+        {
+            p.Property(x => x.Status).HasConversion<string>();
+            p.HasIndex(x => new { x.UserId, x.GameId });
+
+            p.HasOne(x => x.User)
+                .WithMany()
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+            p.HasOne(x => x.Game)
+                .WithMany()
+                .HasForeignKey(x => x.GameId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }
