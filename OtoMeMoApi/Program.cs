@@ -60,5 +60,6 @@ if (app.Environment.IsDevelopment())
 
 app.MapGameEndpoints();
 app.MapAccountEndpoints();
+app.MapPlaythroughEndpoints();
 
 app.Run();
