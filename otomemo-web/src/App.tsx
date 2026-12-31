@@ -7,6 +7,8 @@ import Navbar from "./components/Navbar";
 import GamesList from "./pages/GamesList";
 import Home from "./pages/Home";
 import { GameDetails } from "./pages/GameDetails";
+import Profile from "./pages/Profile";
+import RequireUser from "./auth/RequireUser";
 
 export default function App() {
   return (
@@ -19,6 +21,9 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/games" element={<GamesList />} />
           <Route path="/games/:id" element={<GameDetails />} />
+          <Route path="/profile" element={<RequireUser />}>
+            <Route index element={<Profile />} />
+          </Route>
           <Route path="/admin" element={<RequireAdmin />}>
             <Route index element={<AdminConsole />} />
           </Route>
