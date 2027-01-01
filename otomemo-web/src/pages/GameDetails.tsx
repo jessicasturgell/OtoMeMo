@@ -1,40 +1,63 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import GameCover from "../components/GameCover";
-import { getGame } from "../services/gameService";
-import type { Game } from "../types";
-import EditGameForm from "../components/EditGameForm";
+import { useAuth } from "../auth/useAuth";
 import DeleteGame from "../components/DeleteGame";
+import EditGameForm from "../components/EditGameForm";
+import GameCover from "../components/GameCover";
+import PlaythroughList from "../components/PlaythroughsList";
+import { getGame } from "../services/gameService";
+import { getGamePlaythroughs } from "../services/playthroughService";
+import type { Game, Playthrough } from "../types";
 
-export function GameDetails() {
-  const [game, setGame] = useState<Game | null>(null);
+export default function GameDetails() {
   const { id } = useParams();
+  const { user } = useAuth();
   const navigate = useNavigate();
+  const [game, setGame] = useState<Game | null>(null);
+  const [playthroughs, setPlaythroughs] = useState<{
+    id?: string;
+    items: Playthrough[];
+  }>({ items: [] });
 
   useEffect(() => {
     getGame(id!)
       .catch(() => null)
-      .then((game) => setGame(game));
+      .then(setGame);
   }, [id]);
 
-  if (!game) {
-    return null;
-  }
+  useEffect(() => {
+    if (!user) return;
+    getGamePlaythroughs(Number(id))
+      .then((items) => setPlaythroughs({ id, items }))
+      .catch(console.error);
+  }, [id, user]);
+
+  console.log({ id, playthroughs });
+
+  if (!game) return <p>Loading...</p>;
 
   return (
     <>
       <h1>{game.title}</h1>
-      <EditGameForm
-        game={game}
-        onSaved={(updatedGame) => setGame(updatedGame)}
-      />
+      <EditGameForm game={game} onSaved={setGame} />
       <DeleteGame game={game} onDeleted={() => navigate("/games")} />
-      <GameCover title={game.title} coverUrl={game.coverUrl} />
+      <div className="game-card">
+        <GameCover title={game.title} coverUrl={game.coverUrl} />
+      </div>
       <h2>
         {game.originalTitle} {game.romanizedTitle}
       </h2>
       <p>Category: {game.category}</p>
       <p>{game.description}</p>
+
+      {user && (
+        <section>
+          <h2>Your playthroughs</h2>
+          <PlaythroughList
+            playthroughs={playthroughs.id === id ? playthroughs.items : []}
+          />
+        </section>
+      )}
     </>
   );
 }

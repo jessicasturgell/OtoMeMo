@@ -4,9 +4,9 @@ import Register from "./pages/Register";
 import Navbar from "./components/Navbar";
 import GamesList from "./pages/GamesList";
 import Home from "./pages/Home";
-import { GameDetails } from "./pages/GameDetails";
 import Profile from "./pages/Profile";
 import RequireUser from "./auth/RequireUser";
+import GameDetails from "./pages/GameDetails";
 
 export default function App() {
   return (
