@@ -11,6 +11,9 @@ public static class PlaythroughEndpoints
         mine.MapPut("/{id:int}", Update);
         mine.MapDelete("/{id:int}", Delete);
         mine.MapPost("/", Create);
+        app.MapGet("/games/{gameId:int}/playthroughs", GetForGame)
+            .RequireAuthorization()
+            .Produces<List<PlaythroughResponse>>();
     }
 
     private static int UserId(ClaimsPrincipal user) =>
@@ -36,6 +39,17 @@ public static class PlaythroughEndpoints
             .ToListAsync();
 
         return Results.Ok(list);
+    }
+
+    private static async Task<IResult> GetForGame(int gameId, ClaimsPrincipal user, OtoMeMoDb db)
+    {
+        var userId = UserId(user);
+        var list = await db
+            .Playthroughs.Where(p => p.UserId == userId && p.GameId == gameId)
+            .OrderByDescending(p => p.CreatedAt)
+            .ToListAsync();
+
+        return Results.Ok(list.Select(ToResponse));
     }
 
     private static async Task<IResult> GetOne(int id, ClaimsPrincipal user, OtoMeMoDb db)
